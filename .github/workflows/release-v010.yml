@@ -1,0 +1,75 @@
+name: Publish SuperAgentPi v0.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v010.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: superagentpi-first-release
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+      - name: Install the locked Act production dependencies
+        shell: pwsh
+        run: |
+          npm install --global pnpm@11.21.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          pnpm --dir Act/impl install --prod --frozen-lockfile
+      - name: Package the Windows distribution
+        shell: pwsh
+        run: |
+          $nodeDir = Split-Path (Get-Command node.exe).Source
+          if (!(Test-Path (Join-Path $nodeDir 'LICENSE'))) {
+            $license = Join-Path $nodeDir 'LICENSE'
+            Invoke-WebRequest 'https://raw.githubusercontent.com/nodejs/node/v24.19.0/LICENSE' -OutFile $license
+            if ((Get-FileHash $license).Hash -ne '148EACF7863EF4329224A29398623077200A27194AA075569FAF4A0A85566CA5') { throw 'Node license digest mismatch' }
+          }
+          python tools/package-windows.py --node-dir "$nodeDir" --out "$env:RUNNER_TEMP/assets"
+      - name: Start the extracted package and verify a real delivery
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:RUNNER_TEMP 'SuperAgentPi smoke'
+          New-Item -ItemType Directory $target | Out-Null
+          python -m zipfile -e "$env:RUNNER_TEMP/assets/SuperAgentPi-v0.1.0-windows-x64.zip" "$target"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & "$target/start.cmd" --smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: ${{ runner.temp }}/assets/*
+          if-no-files-found: error
+          retention-days: 2
+  publish:
+    runs-on: ubuntu-latest
+    needs: package
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-release
+          path: assets
+      - name: Publish the verified package
+        working-directory: assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          sha256sum --check SHA256SUMS.txt
+          if gh release view v0.1.0 >/dev/null 2>&1; then
+            echo 'Release v0.1.0 already exists.' >&2
+            exit 1
+          fi
+          gh release create v0.1.0 SuperAgentPi-v0.1.0-windows-x64.zip SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "SuperAgentPi v0.1.0 · 工作台首版" --latest \
+            --notes 'Windows x64 用户请下载下方的 SuperAgentPi-v0.1.0-windows-x64.zip，完整解压后双击 start.cmd。包内含 Node.js 和 Act 依赖。可从看板查看逐行引文、下载 Markdown，并在服务重启后恢复原事项。默认使用本机处理，外部模型默认关闭。SHA256SUMS.txt 可用于校验下载文件。'

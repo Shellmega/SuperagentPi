@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-electron/
+dist-test/
+.npm-cache/
+artifacts/electron-user-data/
+artifacts/debug.log
+*.log
+min*.log
+service/.runs*/
+service/.archive*/
+.act/

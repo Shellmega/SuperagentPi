@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": "dist-test",
+    "rootDir": ".",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "jsx": "react-jsx",
+    "types": ["node"]
+  },
+  "include": [
+    "src/shared/**/*.ts",
+    "src/mock/**/*.ts",
+    "src/renderer/lib/**/*.ts",
+    "src/demo/superagent/**/*.ts",
+    "src/demo/superagent/service/**/*.ts",
+    "tests/**/*.ts"
+  ]
+}

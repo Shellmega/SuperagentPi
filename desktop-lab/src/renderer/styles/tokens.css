@@ -1,0 +1,170 @@
+/*
+ * Design tokens extracted and adapted from justhil/pi-app @ 5753545
+ * (src/renderer/src/styles/globals.css, MIT, Copyright (c) 2026 justhil).
+ *
+ * Only the default light/dark theme variables are carried over; Tailwind and
+ * the upstream theme presets are not imported. The G0.1 lab maps its own
+ * semantic states onto the same surface/text/border scale.
+ */
+
+:root {
+  color-scheme: light;
+  --motion-fast: 150ms;
+  --motion-normal: 200ms;
+  --motion-slow: 240ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-sans-base: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono-base: 'Geist Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco,
+    Consolas, 'Liberation Mono', monospace;
+  --font-sans: var(--font-sans-base);
+  --font-mono: var(--font-mono-base);
+  --chat-font-size: 15px;
+  --chat-line-height: 1.65;
+
+  --brand: #7583b2;
+  --brand-light: #eff0f6;
+  --brand-hover: #b5bcd6;
+
+  --bg-base: #ffffff;
+  --bg-1: #f9fafb;
+  --bg-2: #f2f3f5;
+  --bg-3: #e5e6eb;
+  --bg-hover: #e8eaed;
+  --bg-active: #e3e4e8;
+  --message-user-bg: #f6f6f7;
+  --surface-sidebar: #f3f3f3;
+  --sidebar-row-hover: #ececef;
+  --sidebar-row-press: #e4e4e8;
+  --sidebar-row-selected: #dedfe6;
+  --list-row-selected: #eceef2;
+
+  --text-primary: #12141a;
+  --text-secondary: #454d5f;
+  --text-disabled: #c9cdd4;
+
+  --primary-semantic: #165dff;
+  --success-semantic: #00b42a;
+  --warning-semantic: #ff7d00;
+  --danger-semantic: #f53f3f;
+  --status-live: #00b42a;
+  --status-warn: #ff7d00;
+  --status-error: #f53f3f;
+  --status-idle: #454d5f;
+  --diff-added: #059669;
+  --diff-removed: #e11d48;
+
+  --border-base: #dfe0e6;
+  --border-light: #f2f3f5;
+  --focus-border: #e1e0ff;
+  --focus-shadow: 0 2px 20px rgba(225, 224, 255, 0.6);
+
+  --main-chat-surface-radius: 16px;
+  --main-chat-surface-shadow-top: 0 -2px 6px -3px rgba(18, 24, 40, 0.1);
+  --main-chat-surface-shadow: -3px 0 8px -4px rgba(18, 24, 40, 0.14),
+    var(--main-chat-surface-shadow-top);
+  --composer-shell-radius: 14px;
+  --composer-shell-border: color-mix(in srgb, var(--border-base) 70%, #a9aeb9);
+  --composer-shell-border-hover: color-mix(in srgb, var(--border-base) 70%, #9aa0ab);
+  --composer-shell-border-focus: color-mix(in srgb, var(--brand) 40%, #8b91a0);
+  --composer-shell-shadow: 0 1px 2px rgba(18, 24, 40, 0.06),
+    0 10px 24px -14px rgba(18, 24, 40, 0.18);
+  --composer-shell-shadow-hover: 0 1px 2px rgba(18, 24, 40, 0.06),
+    0 8px 18px -10px rgba(18, 24, 40, 0.14);
+  --composer-shell-shadow-focus: 0 0 0 1px color-mix(in srgb, var(--brand) 26%, transparent),
+    0 1px 2px rgba(18, 24, 40, 0.06), 0 8px 20px -10px rgba(18, 24, 40, 0.16);
+
+  --chat-content-min: 560px;
+  --chat-content-ratio: 72%;
+  --chat-content-cap: 1280px;
+  --composer-content-ratio: 68%;
+  --composer-content-cap: 1120px;
+  --timeline-content-max: clamp(
+    min(100%, var(--chat-content-min)),
+    var(--chat-content-ratio),
+    min(100%, var(--chat-content-cap))
+  );
+  --composer-content-max: clamp(
+    min(100%, var(--chat-content-min)),
+    var(--composer-content-ratio),
+    min(100%, var(--composer-content-cap))
+  );
+
+  --tool-read: 220 90% 56%;
+  --tool-edit: 38 92% 50%;
+  --tool-write: 142 71% 45%;
+  --tool-bash: 280 65% 60%;
+
+  --scrollbar-thumb: rgba(100, 106, 120, 0.28);
+  --scrollbar-thumb-hover: rgba(100, 106, 120, 0.45);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand: #8b93b0;
+  --brand-light: #2b2b2b;
+  --brand-hover: #a0a8c4;
+
+  --bg-base: #1f1f1f;
+  --bg-1: #252526;
+  --bg-2: #2b2b2b;
+  --bg-3: #313131;
+  --bg-hover: #313338;
+  --bg-active: #3a3a3d;
+  --message-user-bg: #2b2b2b;
+  --surface-sidebar: #181818;
+  --sidebar-row-hover: #212124;
+  --sidebar-row-press: #29292d;
+  --sidebar-row-selected: #313137;
+  --list-row-selected: #2a2b2f;
+
+  --text-primary: #cccccc;
+  --text-secondary: #9d9d9d;
+  --text-disabled: #6e7681;
+
+  --primary-semantic: #4daafc;
+  --success-semantic: #3fb950;
+  --warning-semantic: #d29922;
+  --danger-semantic: #f85149;
+  --status-live: #3fb950;
+  --status-warn: #d29922;
+  --status-error: #f85149;
+  --status-idle: #9d9d9d;
+  --diff-added: #34d399;
+  --diff-removed: #fb7185;
+
+  --border-base: #2b2b2b;
+  --border-light: #252526;
+  --focus-border: #3794ff;
+  --focus-shadow: 0 0 0 1px #3794ff55, 0 2px 12px rgba(0, 0, 0, 0.35);
+
+  --main-chat-surface-shadow-top: 0 -2px 6px -3px rgba(0, 0, 0, 0.2);
+  --main-chat-surface-shadow: -3px 0 8px -4px rgba(0, 0, 0, 0.28),
+    var(--main-chat-surface-shadow-top);
+  --composer-shell-border: #3a3a3a;
+  --composer-shell-border-hover: #48484c;
+  --composer-shell-border-focus: color-mix(in srgb, var(--brand) 38%, #6a6a70);
+  --composer-shell-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 16px -10px rgba(0, 0, 0, 0.4);
+  --composer-shell-shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.38),
+    0 8px 18px -10px rgba(0, 0, 0, 0.45);
+  --composer-shell-shadow-focus: 0 0 0 1px color-mix(in srgb, var(--brand) 30%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+
+  --tool-read: 212 90% 68%;
+  --tool-edit: 38 70% 55%;
+  --tool-write: 137 45% 50%;
+  --tool-bash: 275 35% 68%;
+
+  --scrollbar-thumb: rgba(121, 121, 121, 0.4);
+  --scrollbar-thumb-hover: rgba(150, 150, 150, 0.5);
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono/GeistMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

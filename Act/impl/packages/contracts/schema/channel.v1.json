@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pisa:channel.v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "pisa.channel.v1"
+        },
+        "kind": {
+          "const": "create"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "spaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "provider": {
+          "const": "qq"
+        },
+        "transport": {
+          "const": "websocket"
+        },
+        "appId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "credentialRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "requestId",
+        "spaceId",
+        "provider",
+        "transport",
+        "appId",
+        "credentialRef",
+        "expected"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "pisa.channel.v1"
+        },
+        "kind": {
+          "const": "create_binding"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "connectionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "expectedConnectionVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion"
+          ],
+          "additionalProperties": false
+        },
+        "receiveMode": {
+          "enum": [
+            "off",
+            "mentions",
+            "all"
+          ]
+        },
+        "analyzeAllowed": {
+          "type": "boolean"
+        },
+        "sendAllowed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "requestId",
+        "connectionId",
+        "expectedConnectionVersion",
+        "conversationId",
+        "expected",
+        "receiveMode",
+        "analyzeAllowed",
+        "sendAllowed"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "pisa.channel.v1"
+        },
+        "kind": {
+          "const": "configure_connection"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "connectionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "expectedConnectionVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion"
+          ],
+          "additionalProperties": false
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "credentialRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "requestId",
+        "connectionId",
+        "expectedConnectionVersion",
+        "expected",
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "pisa.channel.v1"
+        },
+        "kind": {
+          "const": "configure_binding"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "connectionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "bindingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "expectedConnectionVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "expectedBindingVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion"
+          ],
+          "additionalProperties": false
+        },
+        "receiveMode": {
+          "enum": [
+            "off",
+            "mentions",
+            "all"
+          ]
+        },
+        "analyzeAllowed": {
+          "type": "boolean"
+        },
+        "sendAllowed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "requestId",
+        "connectionId",
+        "bindingId",
+        "expectedConnectionVersion",
+        "expectedBindingVersion",
+        "expected",
+        "receiveMode",
+        "analyzeAllowed",
+        "sendAllowed"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

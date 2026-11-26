@@ -1,0 +1,20 @@
+{
+  "fromVersion": 6,
+  "toVersion": 7,
+  "schemaVersion": "m0.2.0-f0",
+  "migrations": [
+    {
+      "version": 7,
+      "prepare": [],
+      "prechecks": [
+        "007-f0-prechecks.sql"
+      ],
+      "apply": [
+        "007-f0-facts.sql"
+      ],
+      "postchecks": [
+        "007-f0-postchecks.sql"
+      ]
+    }
+  ]
+}

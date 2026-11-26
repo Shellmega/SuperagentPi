@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pisa:consultation.v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "pisa.consultation.v1"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "spaceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "designId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "expectedDesignRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "policyVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "scopeVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "policyVersion",
+        "scopeVersion"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "requestId",
+    "spaceId",
+    "designId",
+    "expectedDesignRevision",
+    "expected"
+  ],
+  "additionalProperties": false
+}

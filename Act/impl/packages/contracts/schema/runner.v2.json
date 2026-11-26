@@ -1,0 +1,1206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pisa:runner.v2",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "pisa.runner.v2"
+        },
+        "runNamespace": {
+          "const": "core"
+        },
+        "runId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])$)[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "spaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "const": "router"
+        },
+        "modelProfileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "modelProfileVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "historyMode": {
+          "const": "fresh"
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion"
+          ],
+          "additionalProperties": false
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "router"
+            },
+            "batchId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "attemptId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "ownerEpoch": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "batchId",
+            "attemptId",
+            "ownerEpoch"
+          ],
+          "additionalProperties": false
+        },
+        "budgetBinding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "service"
+            },
+            "activityId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "activityId"
+          ],
+          "additionalProperties": false
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "router_batch_decide",
+              "task_get",
+              "thread_read",
+              "event_fetch",
+              "artifact_read"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 17,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "protocol",
+        "runNamespace",
+        "runId",
+        "spaceId",
+        "role",
+        "modelProfileId",
+        "modelProfileVersion",
+        "historyMode",
+        "expected",
+        "binding",
+        "budgetBinding",
+        "tools"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "pisa.runner.v2"
+        },
+        "runNamespace": {
+          "const": "core"
+        },
+        "runId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])$)[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "spaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "const": "router"
+        },
+        "modelProfileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "modelProfileVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "historyMode": {
+          "const": "fork"
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion"
+          ],
+          "additionalProperties": false
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "router"
+            },
+            "batchId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "attemptId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "ownerEpoch": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "batchId",
+            "attemptId",
+            "ownerEpoch"
+          ],
+          "additionalProperties": false
+        },
+        "budgetBinding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "service"
+            },
+            "activityId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "activityId"
+          ],
+          "additionalProperties": false
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "router_batch_decide",
+              "task_get",
+              "thread_read",
+              "event_fetch",
+              "artifact_read"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 17,
+          "uniqueItems": true
+        },
+        "sourceSessionRef": {
+          "type": "object",
+          "properties": {
+            "runNamespace": {
+              "const": "core"
+            },
+            "runId": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])$)[A-Za-z0-9][A-Za-z0-9_-]*$"
+            },
+            "sessionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "runNamespace",
+            "runId",
+            "sessionId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "runNamespace",
+        "runId",
+        "spaceId",
+        "role",
+        "modelProfileId",
+        "modelProfileVersion",
+        "historyMode",
+        "expected",
+        "binding",
+        "budgetBinding",
+        "tools",
+        "sourceSessionRef"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "pisa.runner.v2"
+        },
+        "runNamespace": {
+          "const": "core"
+        },
+        "runId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])$)[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "spaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "const": "worker"
+        },
+        "modelProfileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "modelProfileVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "historyMode": {
+          "const": "fresh"
+        },
+        "taskId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "taskRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion",
+            "taskRevision"
+          ],
+          "additionalProperties": false
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "assignment"
+            },
+            "assignmentId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "leaseEpoch": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "assignmentId",
+            "leaseEpoch"
+          ],
+          "additionalProperties": false
+        },
+        "budgetBinding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "task"
+            },
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "taskId"
+          ],
+          "additionalProperties": false
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "task_get",
+              "task_propose",
+              "task_report",
+              "task_message",
+              "thread_read",
+              "event_fetch",
+              "artifact_read",
+              "workspace_read",
+              "workspace_write",
+              "command_run",
+              "job_start",
+              "job_status",
+              "job_cancel",
+              "artifact_publish_candidate",
+              "clarification_request"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 17,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "protocol",
+        "runNamespace",
+        "runId",
+        "spaceId",
+        "role",
+        "modelProfileId",
+        "modelProfileVersion",
+        "historyMode",
+        "taskId",
+        "expected",
+        "binding",
+        "budgetBinding",
+        "tools"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "pisa.runner.v2"
+        },
+        "runNamespace": {
+          "const": "core"
+        },
+        "runId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])$)[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "spaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "const": "worker"
+        },
+        "modelProfileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "modelProfileVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "historyMode": {
+          "const": "fork"
+        },
+        "taskId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "taskRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion",
+            "taskRevision"
+          ],
+          "additionalProperties": false
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "assignment"
+            },
+            "assignmentId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "leaseEpoch": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "assignmentId",
+            "leaseEpoch"
+          ],
+          "additionalProperties": false
+        },
+        "budgetBinding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "task"
+            },
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "taskId"
+          ],
+          "additionalProperties": false
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "task_get",
+              "task_propose",
+              "task_report",
+              "task_message",
+              "thread_read",
+              "event_fetch",
+              "artifact_read",
+              "workspace_read",
+              "workspace_write",
+              "command_run",
+              "job_start",
+              "job_status",
+              "job_cancel",
+              "artifact_publish_candidate",
+              "clarification_request"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 17,
+          "uniqueItems": true
+        },
+        "sourceSessionRef": {
+          "type": "object",
+          "properties": {
+            "runNamespace": {
+              "const": "core"
+            },
+            "runId": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])$)[A-Za-z0-9][A-Za-z0-9_-]*$"
+            },
+            "sessionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "runNamespace",
+            "runId",
+            "sessionId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "runNamespace",
+        "runId",
+        "spaceId",
+        "role",
+        "modelProfileId",
+        "modelProfileVersion",
+        "historyMode",
+        "taskId",
+        "expected",
+        "binding",
+        "budgetBinding",
+        "tools",
+        "sourceSessionRef"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "pisa.runner.v2"
+        },
+        "runNamespace": {
+          "const": "core"
+        },
+        "runId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])$)[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "spaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "const": "reviewer"
+        },
+        "modelProfileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "modelProfileVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "historyMode": {
+          "const": "fresh"
+        },
+        "taskId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "taskRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion",
+            "taskRevision"
+          ],
+          "additionalProperties": false
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "assignment"
+            },
+            "assignmentId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "leaseEpoch": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "assignmentId",
+            "leaseEpoch"
+          ],
+          "additionalProperties": false
+        },
+        "budgetBinding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "task"
+            },
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "taskId"
+          ],
+          "additionalProperties": false
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "task_get",
+              "thread_read",
+              "event_fetch",
+              "artifact_read",
+              "review_submit",
+              "task_report"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 17,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "protocol",
+        "runNamespace",
+        "runId",
+        "spaceId",
+        "role",
+        "modelProfileId",
+        "modelProfileVersion",
+        "historyMode",
+        "taskId",
+        "expected",
+        "binding",
+        "budgetBinding",
+        "tools"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "pisa.runner.v2"
+        },
+        "runNamespace": {
+          "const": "core"
+        },
+        "runId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])$)[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "spaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "const": "reviewer"
+        },
+        "modelProfileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "modelProfileVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "historyMode": {
+          "const": "fork"
+        },
+        "taskId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "taskRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion",
+            "taskRevision"
+          ],
+          "additionalProperties": false
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "assignment"
+            },
+            "assignmentId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "leaseEpoch": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "assignmentId",
+            "leaseEpoch"
+          ],
+          "additionalProperties": false
+        },
+        "budgetBinding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "task"
+            },
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "taskId"
+          ],
+          "additionalProperties": false
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "task_get",
+              "thread_read",
+              "event_fetch",
+              "artifact_read",
+              "review_submit",
+              "task_report"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 17,
+          "uniqueItems": true
+        },
+        "sourceSessionRef": {
+          "type": "object",
+          "properties": {
+            "runNamespace": {
+              "const": "core"
+            },
+            "runId": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])$)[A-Za-z0-9][A-Za-z0-9_-]*$"
+            },
+            "sessionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "runNamespace",
+            "runId",
+            "sessionId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "runNamespace",
+        "runId",
+        "spaceId",
+        "role",
+        "modelProfileId",
+        "modelProfileVersion",
+        "historyMode",
+        "taskId",
+        "expected",
+        "binding",
+        "budgetBinding",
+        "tools",
+        "sourceSessionRef"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "pisa.runner.v2"
+        },
+        "runNamespace": {
+          "const": "service"
+        },
+        "runId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])$)[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "spaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "const": "router"
+        },
+        "modelProfileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "modelProfileVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "historyMode": {
+          "const": "fresh"
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion"
+          ],
+          "additionalProperties": false
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "service"
+            },
+            "activityId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "ownerEpoch": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "activityKind": {
+              "enum": [
+                "router_chat",
+                "channel_observation"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "activityId",
+            "ownerEpoch",
+            "activityKind"
+          ],
+          "additionalProperties": false
+        },
+        "budgetBinding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "service"
+            },
+            "activityId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "activityId"
+          ],
+          "additionalProperties": false
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "task_get",
+              "thread_read",
+              "event_fetch",
+              "artifact_read"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "protocol",
+        "runNamespace",
+        "runId",
+        "spaceId",
+        "role",
+        "modelProfileId",
+        "modelProfileVersion",
+        "historyMode",
+        "expected",
+        "binding",
+        "budgetBinding",
+        "tools"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "pisa.runner.v2"
+        },
+        "runNamespace": {
+          "const": "service"
+        },
+        "runId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(?!(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])$)[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "spaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "const": "advisor"
+        },
+        "modelProfileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "modelProfileVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "historyMode": {
+          "const": "fresh"
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "policyVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "scopeVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "policyVersion",
+            "scopeVersion"
+          ],
+          "additionalProperties": false
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "service"
+            },
+            "activityId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "ownerEpoch": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "activityKind": {
+              "enum": [
+                "design_consultation"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "activityId",
+            "ownerEpoch",
+            "activityKind"
+          ],
+          "additionalProperties": false
+        },
+        "budgetBinding": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "service"
+            },
+            "activityId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "activityId"
+          ],
+          "additionalProperties": false
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "task_get",
+              "thread_read",
+              "event_fetch",
+              "artifact_read"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "protocol",
+        "runNamespace",
+        "runId",
+        "spaceId",
+        "role",
+        "modelProfileId",
+        "modelProfileVersion",
+        "historyMode",
+        "expected",
+        "binding",
+        "budgetBinding",
+        "tools"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

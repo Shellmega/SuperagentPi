@@ -1,0 +1,25 @@
+{
+  "fromVersion": 8,
+  "toVersion": 9,
+  "schemaVersion": "m0.3.0",
+  "migrations": [
+    {
+      "version": 9,
+      "prepare": [],
+      "prechecks": [
+        "009-prechecks.sql"
+      ],
+      "apply": [
+        "009-space-services.sql"
+      ],
+      "postchecks": [
+        "009-postchecks.sql"
+      ]
+    }
+  ],
+  "sha256": {
+    "009-prechecks.sql": "7e66c8cc614a54ee3fb7779e96daeb604e4b6bee2353aad2b57b8b2fcf29890c",
+    "009-space-services.sql": "852d6e97808ddec64451b0d3cd14b3e12ecb00144182a7a3b2279043b9b5afea",
+    "009-postchecks.sql": "2220508a39600ea716bf7cb18f13436881becb53a0856100342cb529f0b1dc0b"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "fromVersion": 9,
+  "toVersion": 10,
+  "schemaVersion": "m0.3.1",
+  "migrations": [
+    {
+      "version": 10,
+      "prepare": [],
+      "prechecks": [
+        "010-prechecks.sql"
+      ],
+      "apply": [
+        "010-control-intents.sql"
+      ],
+      "postchecks": [
+        "010-postchecks.sql"
+      ]
+    }
+  ],
+  "sha256": {
+    "010-prechecks.sql": "153f15336fe63761e6b4fd2f4a4a2a50d59a39ea9d5d7d609f9d6a5ad33eaf15",
+    "010-control-intents.sql": "8df7613bb87462f17faf2a10ca8e5bf253fc1c7ef1256fe58f1c461552fa5c8d",
+    "010-postchecks.sql": "eb586169acce6b971a07bcd8579ce9b237ad08ab0e20823371ee505e237eb9a2"
+  }
+}

@@ -1,0 +1,4 @@
+nodeLinker: hoisted
+allowBuilds:
+  "@google/genai": false
+  protobufjs: false

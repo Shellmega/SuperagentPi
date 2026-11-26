@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pisa.write-context.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "spaceId", "actorId", "policyVersion", "scopeVersion", "generatedAt"],
+  "properties": {
+    "schemaVersion": {"const": "pisa.write-context.v1"},
+    "spaceId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "actorId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "policyVersion": {"type": "integer", "minimum": 0},
+    "scopeVersion": {"type": "integer", "minimum": 0},
+    "generatedAt": {"type": "string", "format": "date-time"}
+  }
+}

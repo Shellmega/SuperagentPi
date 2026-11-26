@@ -1,0 +1,3182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pisa:operation.v2",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "pisa.operation.v2"
+    },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "spaceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "kind": {
+      "enum": [
+        "router_input",
+        "worker_input",
+        "question_answer",
+        "control"
+      ]
+    },
+    "action": {
+      "enum": [
+        "pause",
+        "resume",
+        "cancel",
+        "revise",
+        "archive"
+      ]
+    },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "router"
+            },
+            "threadRef": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "worker"
+            },
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "workItemId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "assignmentId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "leaseEpoch": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "taskId",
+            "workItemId",
+            "assignmentId",
+            "leaseEpoch"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "task"
+            },
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "taskId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "work_item"
+            },
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "workItemId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "assignmentId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "leaseEpoch": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "taskId",
+            "workItemId",
+            "assignmentId",
+            "leaseEpoch"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "question"
+            },
+            "questionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "threadId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "questionId",
+            "taskId",
+            "threadId"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "policyVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "scopeVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "taskRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "controlVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "questionStatusVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "policyVersion",
+        "scopeVersion"
+      ],
+      "additionalProperties": false
+    },
+    "contextRef": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "task"
+            },
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "taskRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "taskId",
+            "taskRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "work_item"
+            },
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "taskRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "workItemId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "taskId",
+            "taskRevision",
+            "workItemId"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "receipt": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "pending"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "applied"
+            },
+            "completedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "state",
+            "completedAt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "rejected"
+            },
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "completedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "state",
+            "code",
+            "completedAt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "blocked"
+            },
+            "code": {
+              "const": "E_UNKNOWN_RESULT"
+            },
+            "completedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "state",
+            "code",
+            "completedAt"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "effect": {
+      "enum": [
+        "not_started",
+        "queued",
+        "running",
+        "unknown",
+        "settled",
+        "failed"
+      ]
+    },
+    "effects": {
+      "type": "object",
+      "properties": {
+        "delivery": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "undetermined"
+                },
+                "complete": {
+                  "const": false
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "not_applicable"
+                },
+                "complete": {
+                  "const": true
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "inventoryRef": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "maxItems": 0
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "inventoryRef",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "required"
+                },
+                "complete": {
+                  "const": true
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "inventoryRef": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "inventoryRef",
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "runner": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "undetermined"
+                },
+                "complete": {
+                  "const": false
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "not_applicable"
+                },
+                "complete": {
+                  "const": true
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "inventoryRef": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "maxItems": 0
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "inventoryRef",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "required"
+                },
+                "complete": {
+                  "const": true
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "inventoryRef": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "inventoryRef",
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "job": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "undetermined"
+                },
+                "complete": {
+                  "const": false
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "not_applicable"
+                },
+                "complete": {
+                  "const": true
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "inventoryRef": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "maxItems": 0
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "inventoryRef",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "required"
+                },
+                "complete": {
+                  "const": true
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "inventoryRef": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "inventoryRef",
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "adoption": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "undetermined"
+                },
+                "complete": {
+                  "const": false
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "not_applicable"
+                },
+                "complete": {
+                  "const": true
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "inventoryRef": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "maxItems": 0
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "inventoryRef",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "disposition": {
+                  "const": "required"
+                },
+                "complete": {
+                  "const": true
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "inventoryRef": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "goal": {
+                        "enum": [
+                          "delivered",
+                          "stopped",
+                          "ready",
+                          "adopted"
+                        ]
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "runNamespace": {
+                            "enum": [
+                              "core",
+                              "service"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "epoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "taskRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "workItemId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "assignmentId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "leaseEpoch": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "jobId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "deliveryId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "requestedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "runNamespace",
+                          "runId",
+                          "epoch"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "state": {
+                        "enum": [
+                          "not_started",
+                          "queued",
+                          "running",
+                          "observed",
+                          "unknown",
+                          "settled",
+                          "failed"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "producer": {
+                            "enum": [
+                              "F1.delivery",
+                              "F1.supervisor",
+                              "Job",
+                              "F1.adoption"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "artifactRef": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "observedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "adoptedRevision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "producer",
+                          "kind",
+                          "artifactRef",
+                          "digest",
+                          "observedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "goal",
+                      "target",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "not": {
+                                "const": "not_started"
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "evidence"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "goal": {
+                              "const": "adopted"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "target": {
+                              "type": "object",
+                              "required": [
+                                "taskId",
+                                "assignmentId",
+                                "leaseEpoch",
+                                "requestedRevision"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "disposition",
+                "complete",
+                "version",
+                "inventoryRef",
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "delivery",
+        "runner",
+        "job",
+        "adoption"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "answerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "questionRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "statusVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "currentTaskRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "appliesToCurrentRevision": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "questionId",
+        "answerId",
+        "questionRevision",
+        "statusVersion",
+        "currentTaskRevision",
+        "appliesToCurrentRevision"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "operationId",
+    "requestId",
+    "spaceId",
+    "kind",
+    "target",
+    "expected",
+    "receipt",
+    "effect",
+    "effects"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "control"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "action"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "action"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "question_answer"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "answer"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "answer"
+          ]
+        }
+      }
+    }
+  ]
+}

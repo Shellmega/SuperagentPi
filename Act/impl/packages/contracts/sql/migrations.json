@@ -1,0 +1,52 @@
+{
+  "fromVersion": 2,
+  "toVersion": 6,
+  "migrations": [
+    {
+      "version": 3,
+      "prepare": [
+        "003-prepare.sql"
+      ],
+      "prechecks": [
+        "003-prechecks.sql"
+      ],
+      "apply": [
+        "003-intent-capacity-close.sql"
+      ],
+      "postchecks": []
+    },
+    {
+      "version": 4,
+      "prepare": [],
+      "prechecks": [
+        "004-prechecks.sql"
+      ],
+      "apply": [
+        "004-budget.sql"
+      ],
+      "postchecks": [
+        "004-postchecks.sql"
+      ]
+    },
+    {
+      "version": 5,
+      "prepare": [],
+      "prechecks": [],
+      "apply": [
+        "005-command.sql"
+      ],
+      "postchecks": []
+    },
+    {
+      "version": 6,
+      "prepare": [],
+      "prechecks": [
+        "006-prechecks.sql"
+      ],
+      "apply": [
+        "006-decision.sql"
+      ],
+      "postchecks": []
+    }
+  ]
+}
